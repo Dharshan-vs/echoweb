@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ECHO Hero Section</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/vue@3.4.21/dist/vue.global.prod.js"></script>
+
+  <style>
+    body {
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    /* Navbar colors switched based on theme */
+    .navbar-light-mode {
+      background-color: #fff !important;
+    }
+    .navbar-light-mode .nav-link, 
+    .navbar-light-mode .navbar-brand {
+      color: black !important;
+    }
+
+    .navbar-dark-mode {
+      background-color: #000 !important;
+    }
+    .navbar-dark-mode .nav-link, 
+    .navbar-dark-mode .navbar-brand {
+      color: white !important;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.3s, transform 0.2s;
+      margin: 0 1rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #8b5cf6 !important;
+      transform: translateY(-2px);
+    }
+
+    .download-btn {
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+      border: none;
+      color: white !important;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      transition: transform 0.2s;
+      text-decoration: none !important;
+    }
+    .download-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      margin-right: 0.5rem;
+    }
+
+    /* Theme Toggle Button Styling */
+    .theme-icon {
+      font-size: 1.25rem;
+      cursor: pointer;
+      margin-right: 1rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 50%;
+      background-color: rgba(139, 92, 246, 0.15);
+      color: inherit;
+      transition: transform 0.4s, background-color 0.4s, color 0.4s;
+    }
+    .theme-icon:hover {
+      transform: rotate(30deg) scale(1.2);
+      background-color: rgba(139, 92, 246, 0.3);
+      color: #8b5cf6 !important;
+    }
+
+    .sticky-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .dark-bg {
+      background-color: #000 !important;
+      min-height: 100vh;
+    }
+
+    .navbar-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .gradient-text {
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-section {
+      padding: 4rem 0;
+    }
+
+    .hero-card {
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      width: 300px;
+      text-align: center;
+      position: relative;
+      animation: cardEntrance 1s ease forwards;
+    }
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card.light-mode {
+      background: #000;
+      color: white;
+    }
+    .hero-card.dark-mode {
+      background: white;
+      color: black;
+    }
+
+    .hero-card i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: iconPulse 2s infinite;
+    }
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); color: inherit; }
+      50% { transform: scale(1.2); color: #8b5cf6; }
+    }
+
+    .waveform {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      height: 40px;
+      margin-bottom: 1rem;
+    }
+    .waveform .bar {
+      width: 6px;
+      background: currentColor;
+      border-radius: 3px;
+      animation: wave 1s infinite ease-in-out;
+    }
+    .waveform .bar:nth-child(1) { animation-delay: 0s; }
+    .waveform .bar:nth-child(2) { animation-delay: 0.1s; }
+    .waveform .bar:nth-child(3) { animation-delay: 0.2s; }
+    .waveform .bar:nth-child(4) { animation-delay: 0.3s; }
+    .waveform .bar:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes wave {
+      0%, 100% { height: 10px; }
+      50% { height: 40px; }
+    }
+
+    .btn-gradient {
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+      border: none;
+      color: white !important;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      animation: buttonBounce 2s infinite;
+      text-decoration: none !important;
+    }
+    .btn-gradient:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    }
+    @keyframes buttonBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+    .info-card.light-mode {
+      background-color: black;
+      color: white;
+    }
+    .info-card.dark-mode {
+      background-color: white;
+      color: black;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .info-card i {
+      font-size: 2rem;
+      color: #8b5cf6;
+      margin-bottom: 1rem;
+    }
+
+    /* New separator block */
+    .separator-section {
+      background: url('https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      backdrop-filter: brightness(0.5);
+    }
+
+    /* Feature Cards */
+    .feature-card {
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      background-color: rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+    .feature-card i {
+      font-size: 2rem;
+      color: #8b5cf6;
+      margin-bottom: 1rem;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body :class="isDark ? 'dark-bg text-white' : 'bg-white text-dark'">
+  <div id="app">
+    <!-- Navbar -->
+    <nav :class="['navbar', 'navbar-expand-lg', 'sticky-navbar', 'px-4', isDark ? 'navbar-dark-mode' : 'navbar-light-mode']">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="image copy.png" alt="ECHO Logo" class="brand-icon"/>
+        <span class="fw-bold fs-5 gradient-text">ECHO</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <div class="navbar-center">
+          <ul class="navbar-nav mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+            <li class="nav-item"><a class="nav-link" href="#get-in-touch">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right ms-auto">
+          <span class="theme-icon me-2" @click="toggleTheme">
+            <i :class="isDark ? 'bi bi-sun' : 'bi bi-moon'"></i>
+          </span>
+          <a class="ms-4 download-btn" href="#">Download App</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container hero-section section-animate" style="--section-delay:0.1s">
+      <div class="row align-items-center">
+        <!-- Left Content -->
+        <div class="col-md-6 mb-4 mb-md-0">
+          <h1 class="fw-bold display-4 mb-3">
+            <br>
+            Test your hearing in <span class="gradient-text">seconds</span> – anytime, anywhere.
+          </h1>
+          <p class="lead mb-2">Smarter Hearing. Anytime. Anywhere.</p>
+          <p class="text-secondary mb-4">
+            AI-powered mobile hearing tests that provide professional-grade results from the comfort of your home.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#" class="btn-gradient">▶️ TRY ECHO</a>
+            <a href="#" class="btn btn-dark btn-lg"><i class="bi bi-download"></i> Download App</a>
+          </div>
+        </div>
+
+        <!-- Right Card -->
+        <div class="col-md-6 d-flex justify-content-center">
+          <div :class="['hero-card', isDark ? 'dark-mode' : 'light-mode']">
+            <i class="bi bi-headphones"></i>
+            <h4 class="fw-bold mb-3">ECHO</h4>
+            <div class="waveform">
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+            </div>
+            <p class="mb-0">AI Audio Calibration Running...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<br>
+<hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div>
+
+    <!-- About Section -->
+    <div class="container py-5 section-animate" id="about" style="--section-delay:0.2s">
+      <h2 class="text-center section-title">About ECHO</h2>
+      <p class="lead text-center mx-auto mb-5" style="max-width: 800px;">
+        ECHO is an AI-powered mobile hearing test application that helps users monitor their hearing health from the comfort of their homes.
+        Developed by a passionate student team from PSNA College and backed by T-Hub, we're revolutionizing accessible healthcare through innovative technology.
+      </p>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div :class="['info-card', isDark ? 'dark-mode' : 'light-mode']">
+            <i class="bi bi-cpu-fill"></i>
+            <h5 class="fw-bold mb-2">AI-Powered</h5>
+            <p>Advanced machine learning algorithms ensure accurate and reliable hearing assessments.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div :class="['info-card', isDark ? 'dark-mode' : 'light-mode']">
+            <i class="bi bi-phone-fill"></i>
+            <h5 class="fw-bold mb-2">Mobile-First</h5>
+            <p>Designed for smartphones with intuitive interfaces and seamless user experience.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div :class="['info-card', isDark ? 'dark-mode' : 'light-mode']">
+            <i class="bi bi-heart-pulse-fill"></i>
+            <h5 class="fw-bold mb-2">Clinically Validated</h5>
+            <p>Clinical validation will be soon !!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+     <hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div>
+<!-- HOW ECHO WORKS SECTION -->
+<section id="how-it-works" class="how-echo-works py-5">
+  <div class="container">
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">How ECHO Works</h2>
+      <p class="lead">Smarter hearing. Anytime. Anywhere.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Step 1 -->
+      <div class="col-md-4 text-center fade-in-card" style="animation-delay: 0.1s;">
+        <div class="p-4 rounded shadow-sm h-100 step-box">
+          <!-- Hearing Test Icon -->
+          <img src="HEAR.png" 
+               alt="Hearing Test Icon" 
+               class="mb-3 hearing-test-icon hover-scale" 
+               width="80" height="80">
+
+          <h5 class="fw-bold">1. Take a Quick Hearing Test</h5>
+          <p>Use our app to play calibrated audio frequencies and answer simple listening questions in a quiet environment.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-md-4 text-center fade-in-card" style="animation-delay: 0.3s;">
+        <div class="p-4 rounded shadow-sm h-100 step-box">
+          <div class="icon-wrapper hover-scale">
+            <img src="https://img.icons8.com/fluency/96/artificial-intelligence.png" alt="AI Processing" class="mb-3">
+          </div>
+          <h5 class="fw-bold">2. AI-Powered Analysis</h5>
+          <p>Our AI instantly analyzes your results, comparing them with global hearing health datasets for accurate insights.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-md-4 text-center fade-in-card" style="animation-delay: 0.5s;">
+        <div class="p-4 rounded shadow-sm h-100 step-box">
+          <div class="icon-wrapper hover-scale">
+            <img src="https://img.icons8.com/fluency/96/combo-chart.png" alt="Results" class="mb-3">
+          </div>
+          <h5 class="fw-bold">3. Personalized Results & Guidance</h5>
+          <p>Get a detailed hearing profile, audiogram chart, and professional recommendations to protect your hearing health.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- How We Are Building -->
+    <div class="mt-5">
+      <h3 class="fw-bold text-center mb-4">How We’re Building ECHO</h3>
+      <p class="text-center mb-4">
+        ECHO is developed by a passionate student team using <strong>Flutter</strong> for cross-platform mobile apps and <strong>AI-powered algorithms</strong> for hearing analysis.
+        We integrate <strong>sound calibration</strong>, <strong>real-time frequency playback</strong>, and <strong>data visualization</strong> using animated graphs for engaging user experience.
+      </p>
+
+      <div class="d-flex justify-content-center flex-wrap gap-4 tech-icons-container">
+        <div class="tech-icon hover-scale">
+          <img src="https://img.icons8.com/color/96/flutter.png" alt="Flutter" title="Flutter">
+          <span>Flutter</span>
+        </div>
+        <div class="tech-icon hover-scale">
+          <img src="https://img.icons8.com/color/96/firebase.png" alt="Firebase" title="Firebase">
+          <span>Firebase</span>
+        </div>
+        <div class="tech-icon hover-scale">
+          <img src="https://img.icons8.com/color/96/artificial-intelligence.png" alt="AI/ML Models" title="AI/ML Models">
+          <span>AI/ML Models</span>
+        </div>
+        <div class="tech-icon hover-scale">
+          <img src="https://img.icons8.com/color/96/combo-chart.png" alt="fl_chart" title="fl_chart">
+          <span>fl_chart</span>
+        </div>
+        <div class="tech-icon hover-scale">
+          <img src="https://img.icons8.com/color/96/unity.png" alt="Unity" title="Unity">
+          <span>Unity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fade-in animation for cards */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in-card {
+    opacity: 0;
+    animation-name: fadeInUp;
+    animation-fill-mode: forwards;
+    animation-duration: 0.8s;
+  }
+
+  /* Step box hover */
+  .step-box:hover {
+    box-shadow: 0 12px 30px rgba(102, 51, 255, 0.3);
+    transform: translateY(-6px);
+    transition: all 0.3s ease;
+  }
+
+  /* Scale hover effect for icons */
+  .hover-scale {
+    transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px rgba(102, 51, 255, 0.7));
+  }
+
+  /* Tech icons container and labels */
+  .tech-icons-container {
+    margin-top: 20px;
+  }
+
+  .tech-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: #444;
+  }
+
+  .tech-icon span {
+    margin-top: 6px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 575.98px) {
+    .tech-icons-container {
+      gap: 15px;
+    }
+  }
+</style>
+
+
+<!-- STYLES -->
+<style>
+  .how-echo-works {
+    font-family: Arial, sans-serif;
+    background-color: var(--section-bg);
+    color: var(--text-color);
+  }
+  .how-echo-works h2 {
+    font-size: 2.2rem;
+  }
+  .step-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .step-box:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+  }
+  .how-echo-works img {
+    max-width: 96px;
+  }
+
+  /* Icon wrapper ensures visibility */
+  .icon-wrapper {
+    display: inline-block;
+    padding: 10px;
+    border-radius: 12px;
+  }
+  body.dark-mode .icon-wrapper {
+    background-color: #ffffff; /* White background in dark mode for visibility */
+  }
+  body.light-mode .icon-wrapper {
+    background-color: transparent; /* No background in light mode */
+  }
+
+  /* Light Mode */
+  body.light-mode {
+    --section-bg: #f8f9fa;
+    --text-color: #000000;
+    --card-bg: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    --card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Dark Mode */
+  body.dark-mode {
+    --section-bg: #121212;
+    --text-color: #f1f1f1;
+    --card-bg: #1e1e1e;
+    --border-color: rgba(255, 255, 255, 0.15);
+    --card-shadow: 0 2px 6px rgba(255, 255, 255, 0.05);
+    --card-hover-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  }
+</style>
+
+    <!-- New Features Section -->
+    <div class="container py-5 section-animate" id="features" style="--section-delay:0.3s">
+      <h2 class="text-center section-title">Powerful Features</h2>
+      <p class="lead text-center mx-auto mb-5" style="max-width: 800px;">
+        Everything you need for comprehensive hearing health monitoring, wrapped in an intuitive and accessible mobile experience.
+      </p>
+      <div class="row g-4">
+        <div class="col-md-4" v-for="(feature, index) in features" :key="index">
+          <div class="feature-card h-100">
+            <i :class="feature.icon"></i>
+            <h5 class="fw-bold mb-2">{{ feature.title }}</h5>
+            <p>{{ feature.text }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div> 
+<!-- What People Say Section -->
+<div class="container py-5 section-animate" style="--section-delay:0.4s">
+  <!-- Adaptive Heading -->
+  <h2 class="text-center fw-bold mb-5">
+    <span class="heading-main">What People</span> <span class="heading-gradient">Say</span>
+  </h2>
+
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-lg border-0 rounded-4 p-4">
+        <p class="mb-3 fw-medium review-gradient">
+          "ECHO has revolutionized how I monitor my hearing health. The AI-powered tests are incredibly accurate and convenient."
+        </p>
+        <div class="mb-3 text-warning">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+        </div>
+        <div class="d-flex align-items-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" alt="Profile" class="rounded-circle me-3" width="40" height="40">
+          <div>
+            <h6 class="fw-bold mb-0">Dr. Sarah Johnson</h6>
+            <small class="text-muted">Audiologist, City Medical Center</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-lg border-0 rounded-4 p-4">
+        <p class="mb-3 fw-medium review-gradient">
+          "The gamified approach makes hearing tests actually enjoyable. This app is a game-changer for preventive healthcare."
+        </p>
+        <div class="mb-3 text-warning">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+        </div>
+        <div class="d-flex align-items-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/194/194936.png" alt="Profile" class="rounded-circle me-3" width="40" height="40">
+          <div>
+            <h6 class="fw-bold mb-0">T-Hub Innovation Team</h6>
+            <small class="text-muted">Technology Incubator</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-lg border-0 rounded-4 p-4">
+        <p class="mb-3 fw-medium review-gradient">
+          "As someone with hearing concerns, ECHO gives me peace of mind with regular, reliable testing at home."
+        </p>
+        <div class="mb-3 text-warning">
+          <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+        </div>
+        <div class="d-flex align-items-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/194/194935.png" alt="Profile" class="rounded-circle me-3" width="40" height="40">
+          <div>
+            <h6 class="fw-bold mb-0">Michael Chen</h6>
+            <small class="text-muted">Early Adopter</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div>
+<!-- Team Section (updated: fixes "Who We" visibility & icon/color toggling) -->
+<div class="team-section section-animate" id="team">
+  <br>
+  <h2 class="team-title"><span class="heading-title"></span> <span class="highlight"> Who We Are !!</span></h2>
+  <br>
+  <div class="team-container">
+    <!-- TL -->
+    <div class="team-card" style="--fade-delay:0.1s">
+      <div class="profile-pic">
+        <i class="bi bi-trophy-fill"></i>
+      </div>
+      <h4 class="name">TL</h4>
+      <p class="role">Team Leader</p>
+      <p class="expertise">Project Management, Strategy</p>
+    </div>
+    <!-- Dharshan -->
+    <div class="team-card" style="--fade-delay:0.2s">
+      <div class="profile-pic">
+        <i class="bi bi-code-slash"></i>
+      </div>
+      <h4 class="name">Dharshan</h4>
+      <p class="role">Full Stack Developer</p>
+      <p class="expertise">Web & App Development</p>
+    </div>
+    <!-- Adharshini -->
+    <div class="team-card" style="--fade-delay:0.3s">
+      <div class="profile-pic">
+        <i class="bi bi-palette-fill"></i>
+      </div>
+      <h4 class="name">Adharshini</h4>
+      <p class="role">UI/UX Designer</p>
+      <p class="expertise">Design, Prototyping</p>
+    </div>
+    <!-- Vikash -->
+    <div class="team-card" style="--fade-delay:0.4s">
+      <div class="profile-pic">
+        <i class="bi bi-database-fill"></i>
+      </div>
+      <h4 class="name">Vikash</h4>
+      <p class="role">Backend Developer</p>
+      <p class="expertise">Database & API Integration</p>
+    </div>
+    <!-- Archana -->
+    <div class="team-card" style="--fade-delay:0.5s">
+      <div class="profile-pic">
+        <i class="bi bi-bug-fill"></i>
+      </div>
+      <h4 class="name">Archana</h4>
+      <p class="role">Tester</p>
+      <p class="expertise">QA, Debugging</p>
+    </div>
+  </div>
+</div>
+<br>
+<hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div>
+<!-- FAQ Section -->
+<div class="faq-section container my-5 section-animate" id="faq" style="--section-delay:0.6s">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+  <div class="accordion" id="faqAccordion">
+
+    <!-- Q1 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq1-heading">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+          How does ECHO work?
+        </button>
+      </h2>
+      <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          ECHO uses a scientifically designed hearing test with different sound frequencies and volumes to measure your hearing ability accurately.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq2-heading">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+          Do I need special headphones?
+        </button>
+      </h2>
+      <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          While you can take the test with regular headphones, for the most accurate results we recommend using high-quality, over-ear headphones.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq3-heading">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+          Can I trust the results?
+        </button>
+      </h2>
+      <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Yes! ECHO uses proven audiology methods, but keep in mind it’s not a replacement for a professional audiologist examination.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq4-heading">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+          Is ECHO free to use?
+        </button>
+      </h2>
+      <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          Yes, ECHO is completely free for all users.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="faq5-heading">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+          How often should I test my hearing?
+        </button>
+      </h2>
+      <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          We recommend taking the test every 6–12 months, or whenever you feel changes in your hearing.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<br>
+<hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div>
+<!-- GET IN TOUCH SECTION -->
+<div class="get-in-touch-section py-5 section-animate" id="get-in-touch" style="--section-delay:0.7s">
+  <div class="container">
+    
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">Get in Touch</h2>
+      <p class="section-subtitle">Have questions or feedback? We'd love to hear from you!</p>
+    </div>
+
+    <div class="row align-items-start">
+      <!-- Left Column -->
+      <div class="col-lg-5 mb-4">
+        <!-- Contact Info -->
+        <h5 class="fw-bold mb-2 mt-5">Contact Information</h5>
+        <p><a href="mailto:hello@echoapp.com" class="contact-link">hello@echoapp.com</a></p>
+
+        <!-- Social Links -->
+        <h5 class="fw-bold mt-4 mb-2">Follow Us</h5>
+        <div class="social-icons mb-4">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+
+        <!-- Newsletter -->
+        <h5 class="fw-bold mb-2">Newsletter Signup</h5>
+        <p>Stay updated with ECHO's latest features and hearing health tips.</p>
+        <div class="newsletter-input">
+          <input type="email" placeholder="Enter your email">
+          <br>
+          <button>Subscribe</button>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-lg-7">
+        <form class="contact-form p-4 rounded h-100 d-flex flex-column justify-content-start">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" class="form-control" placeholder="Your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-control" placeholder="Your message..." rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit mt-auto">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+    </div>
+<!-- ECHO Footer -->
+<footer class="footer py-5" id="footer">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Branding -->
+      <div class="col-lg-4 col-md-6">
+        <h3 class="fw-bold mb-3">ECHO</h3>
+        <p class="mb-2">Smarter Hearing. Anytime. Anywhere.</p>
+        <p>Making hearing health accessible through AI-powered mobile technology.</p>
+      </div>
+
+      <!-- Product -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold">Product</h5>
+        <ul class="list-unstyled">
+          <li><a href="#features" class="footer-link">Features</a></li>
+          <li><a href="#howitworks" class="footer-link">How it Works</a></li>
+          <li><a href="#pricing" class="footer-link">Pricing</a></li>
+          <li><a href="#faq" class="footer-link">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold">Company</h5>
+        <ul class="list-unstyled">
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#team" class="footer-link">Team</a></li>
+          <li><a href="#blog" class="footer-link">Blog</a></li>
+          <li><a href="#careers" class="footer-link">Careers</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold">Legal</h5>
+        <ul class="list-unstyled">
+          <li><a href="#privacy" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#terms" class="footer-link">Terms of Service</a></li>
+          <li><a href="#cookie" class="footer-link">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold">Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#support" class="footer-link">Support</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <hr class="my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <p class="mb-0">&copy; 2024 ECHO. All rights reserved.</p>
+      <p class="mb-0">Built with ❤️ by students for better hearing health.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Dark/Light Mode Styles -->
+<style>
+  .footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .footer-link {
+    color: var(--footer-link);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-link:hover {
+    color: var(--footer-link-hover);
+  }
+
+  /* Light Mode */
+  body.light-mode {
+    --footer-bg: #f8f9fa;
+    --footer-text: #212529;
+    --footer-link: #212529;
+    --footer-link-hover: #007bff;
+  }
+
+  /* Dark Mode */
+  body.dark-mode {
+    --footer-bg: #121212;
+    --footer-text: #e0e0e0;
+    --footer-link: #e0e0e0;
+    --footer-link-hover: #64b5f6;
+  }
+</style>
+
+<!-- STYLES -->
+<style>
+  .get-in-touch-section {
+    font-family: Arial, sans-serif;
+  }
+  .section-title {
+    font-size: 2.2rem;
+  }
+  .section-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.85;
+  }
+  .contact-link {
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .social-icons a {
+    display: inline-block;
+    margin: 0 8px;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+  .social-icons a:hover {
+    transform: scale(1.2);
+  }
+  .newsletter-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .newsletter-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+  }
+  .newsletter-input button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+  .newsletter-input button:hover {
+    opacity: 0.85;
+  }
+  .contact-form {
+    border: 1px solid var(--border-color);
+    background-color: var(--form-bg);
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+  .btn-submit:hover {
+    opacity: 0.85;
+  }
+
+  /* Light Mode */
+  body.light-mode {
+    --border-color: rgba(0, 0, 0, 0.1);
+    --form-bg: #ffffff;
+    --text-color: #000;
+  }
+  body.light-mode .get-in-touch-section {
+    background-color: #f8f9fa;
+    color: var(--text-color);
+  }
+  body.light-mode .contact-link {
+    color: #2575fc;
+  }
+
+  /* Dark Mode */
+  body.dark-mode {
+    --border-color: rgba(255, 255, 255, 0.1);
+    --form-bg: #1e1e1e;
+    --text-color: #f1f1f1;
+  }
+  body.dark-mode .get-in-touch-section {
+    background-color: #121212;
+    color: var(--text-color);
+  }
+  body.dark-mode input,
+  body.dark-mode textarea {
+    background-color: #1e1e1e;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+  }
+  body.dark-mode .contact-link {
+    color: #1e90ff;
+  }
+</style>
+
+<style>
+  /* FAQ Title */
+.faq-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+/* Accordion Dark Mode */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --accordion-bg: #f8f9fa;
+  --accordion-border: #ddd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --accordion-bg: #1e1e1e;
+    --accordion-border: #333;
+  }
+}
+
+/* Apply Styles */
+.faq-section {
+  background-color: var(--bg-color);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.accordion-item {
+  background-color: var(--accordion-bg);
+  border: 1px solid var(--accordion-border);
+}
+
+.accordion-button {
+  background-color: var(--accordion-bg);
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--accordion-bg);
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+.accordion-body {
+  background-color: var(--accordion-bg);
+  color: var(--text-color);
+}
+
+  /* --------------------------
+     Theme-aware variables
+     -------------------------- */
+  :root{
+    --bg-color: #000;
+    --text-color: #fff;
+    --card-bg: rgba(255,255,255,0.05);
+    --role-color: #ffcc70;
+    --icon-bg: rgba(255,255,255,0.06);
+    --name-color: #fff;
+    --border-color: rgba(255,255,255,0.10);
+    --img-border: rgba(255,255,255,0.12);
+    --img-invert: 1; /* 1 -> invert icon (make black svg white) for dark mode */
+  }
+
+  /* Light mode overrides */
+  @media (prefers-color-scheme: light) {
+    :root{
+      --bg-color: #f4f4f4;
+      --text-color: #000;
+      --card-bg: #ffffff;          /* dark card inside light page for contrast (per your request) */
+      --role-color: #ff9900;
+      --icon-bg: rgba(0,0,0,0.04);
+      --name-color: #000;
+      --border-color: rgba(0,0,0,0.08);
+      --img-border: rgba(0,0,0,0.08);
+      --img-invert: 0; /* don't invert icons in light mode */
+    }
+  }
+
+  /* page-level (if you manage theme by body class you can use these too) */
+  body.light-mode { color: var(--text-color); background: var(--bg-color); }
+  body.dark-mode  { color: var(--text-color); background: var(--bg-color); }
+
+  /* --------------------------
+     Team section styles
+     -------------------------- */
+  .team-section {
+    padding: 40px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .team-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-align:center;
+    color: var(--text-color); /* <-- use variable so it's always visible in both modes */
+  }
+
+  .who-we {
+    /* explicit fallback to var too: keeps text visible regardless of other styles */
+    color: var(--text-color);
+  }
+
+  .highlight {
+    background: linear-gradient(90deg,#6a11cb,#2575fc);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    display:inline-block;
+    margin-left:6px;
+  }
+
+  .team-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .team-card{
+    min-width:200px;
+    max-width:260px;
+    background: var(--card-bg);
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    transition: all .35s ease;
+    border:1px solid var(--border-color);
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .team-card:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 14px 40px rgba(30,20,70,0.25);
+  }
+
+  /* purple outer ring */
+  .profile-pic{
+    width:120px;
+    height:120px;
+    padding:6px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    transition: transform .28s, box-shadow .28s;
+  }
+
+  .profile-pic i{
+    font-size: 3rem;
+    color: white;
+    transition: transform .4s ease, color .3s ease;
+  }
+
+  .team-card:hover .profile-pic{
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(59,24,120,0.18);
+  }
+  .team-card:hover .profile-pic i{ 
+    transform: scale(1.07) rotate(5deg); 
+    color: #ffd700;
+  }
+
+  .name{
+    margin-top:12px;
+    font-weight:700;
+    color: var(--name-color);
+    font-size:18px;
+  }
+
+  .role{
+    margin:6px 0;
+    font-weight:700;
+    color: var(--role-color);
+  }
+
+  .expertise{
+    color: var(--text-color);
+    opacity:.9;
+    font-size:14px;
+    text-align:center;
+    margin-top:6px;
+  }
+
+  /* small screens */
+  @media (max-width:560px){
+    .team-container{ gap:14px; }
+    .team-card{ min-width:170px; padding:16px; }
+    .profile-pic{ width:100px; height:100px;}
+    .profile-pic i{ font-size: 2.5rem; }
+  }
+</style>
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+<!-- Styles -->
+<style>
+
+
+  .heading-title {
+    color: black;
+  }
+  @media (prefers-color-scheme: dark) {
+    .heading-title {
+      color: white;
+    }
+  }
+
+  /* Gradient for the word "Say" */
+  .heading-gradient {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Gradient review text */
+  .review-gradient {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+ 
+
+<!-- Bootstrap Icons CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Vue Script -->
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return { 
+          isDark: true,
+          features: [
+            { title: "AI-Based Hearing Test", text: "Fast and accurate sound-based hearing assessments powered by advanced AI algorithms.", icon: "bi bi-robot" },
+            { title: "Audiogram Reports", text: "Visual feedback on your hearing performance with detailed charts and analysis.", icon: "bi bi-bar-chart-line-fill" },
+            { title: "LISA – Smart Hearing Assistant", text: "AI chatbot that guides users through tests and answers hearing health questions.", icon: "bi bi-chat-dots-fill" },
+            { title: "Sound Calibration", text: "Custom calibration based on your specific headphone type for accurate results.", icon: "bi bi-sliders" },
+            { title: "Game-Based Test", text: "Fun and engaging hearing test games that make health monitoring enjoyable.", icon: "bi bi-controller" },
+            { title: "Profile History", text: "Track your hearing health journey with comprehensive test result history.", icon: "bi bi-clock-history" },
+            { title: "Dark/Light Mode", text: "Optimized viewing experience with accessibility-focused theme options.", icon: "bi bi-brightness-high" },
+            { title: "Smart Notifications", text: "Personalized hearing test reminders to maintain consistent health monitoring.", icon: "bi bi-bell-fill" },
+            { title: "Accessibility Options", text: "Adjustable font sizes, contrast settings, and inclusive design features.", icon: "bi bi-universal-access" }
+          ]
+        };
+      },
+      methods: {
+        toggleTheme() {
+          this.isDark = !this.isDark;
+          if (this.isDark) {
+            document.body.classList.add('dark-bg', 'text-white');
+            document.body.classList.remove('bg-white', 'text-dark');
+          } else {
+            document.body.classList.add('bg-white', 'text-dark');
+            document.body.classList.remove('dark-bg', 'text-white');
+          }
+        }
+      },
+      mounted() {
+        document.body.classList.add('dark-bg', 'text-white');
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
